@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>清水地图</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="stylesheet" href="./css/style.css?v=28" />
+</head>
+<body>
+
+  <!-- 地图容器 -->
+  <div id="map" class="map"></div>
+
+  <!-- 自定义图层预留容器 -->
+  <div id="custom-layer" class="custom-layer"></div>
+
+  <!-- 右上角图层按钮 -->
+  <button class="layer-btn" id="btnLayer" aria-label="图层">
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path d="M12 2 L22 6 L12 10 L2 6 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M2 12 L12 16 L22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M2 18 L12 22 L22 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- 右侧功能按钮组 -->
+  <div class="right-btns">
+    <button class="float-btn feedback-btn" id="btnFeedback" aria-label="反馈">
+      <span>反馈</span>
+    </button>
+    <button class="float-btn locate-btn" id="btnLocate" aria-label="定位">
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 2 L12 5 M12 19 L12 22 M2 12 L5 12 M19 12 L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 左下角天气 -->
+  <div class="weather-card" id="weatherCard">
+    <svg viewBox="0 0 24 24" width="22" height="22" class="weather-icon">
+      <circle cx="10" cy="12" r="5" fill="#ffb300"/>
+      <path d="M17 10 a5 5 0 0 0-9.5 2" fill="none" stroke="#fff" stroke-width="1.5"/>
+      <ellipse cx="14" cy="16" rx="6" ry="3.5" fill="#e3f2fd"/>
+      <ellipse cx="10" cy="14" rx="5" ry="3" fill="#f5f5f5"/>
+    </svg>
+    <span class="weather-temp">27°C</span>
+  </div>
+
+  <!-- 底部搜索栏 -->
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <svg viewBox="0 0 24 24" width="20" height="20" class="search-icon">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 20 l-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="search-placeholder">搜索地点、公交、美食</span>
+      <svg viewBox="0 0 24 24" width="20" height="20" class="mic-icon">
+        <rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M5 11 a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 18 L12 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="bottom-handle"></div>
+  </div>
+
+  <!-- 底部导航栏 -->
+  <div class="bottom-nav">
+    <button class="nav-item active" data-tab="explore">
+      <svg viewBox="0 0 24 24" width="26" height="26" class="nav-icon">
+        <path d="M12 2 C7 2 3 6 3 11 C3 16 12 22 12 22 C12 22 21 16 21 11 C21 6 17 2 12 2 Z" fill="currentColor"/>
+        <circle cx="12" cy="11" r="3" fill="#fff"/>
+      </svg>
+      <span class="nav-label">探索</span>
+    </button>
+    <button class="nav-item" data-tab="route">
+      <svg viewBox="0 0 24 24" width="26" height="26" class="nav-icon">
+        <path d="M7 2 L7 10 L13 10 L13 22 L17 22 L17 14 L11 14 L11 6 L7 6 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+      </svg>
+      <span class="nav-label">路线</span>
+    </button>
+    <button class="nav-item" data-tab="mine">
+      <svg viewBox="0 0 24 24" width="26" height="26" class="nav-icon">
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span class="nav-label">设置</span>
+    </button>
+    <div class="nav-safe-bottom"></div>
+  </div>
+
+  <!-- 路线全屏页面 -->
+  <div class="route-page hidden" id="routePage">
+    <div class="route-page-top">
+      <!-- 起终点概览（紧凑版） -->
+      <div class="route-input-card compact">
+        <div class="route-input-row">
+          <div class="route-input-dot start"></div>
+          <input type="text" class="route-input" id="routeInputStart" placeholder="选择起点" value="我的位置" />
+        </div>
+        <div class="route-input-line"></div>
+        <div class="route-input-row">
+          <div class="route-input-dot end"></div>
+          <input type="text" class="route-input" id="routeInputEnd" placeholder="选择终点" readonly />
+        </div>
+        <button class="route-swap-big" id="btnSwapRouteBig" aria-label="交换">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 3 L17 3 L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21 L7 21 L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- 内容区（默认页 / 结果页） -->
+    <div class="route-page-body" id="routePageBody">
+      <!-- 默认页：常用地址 + 历史 -->
+      <div class="route-page-default" id="routePageDefault">
+        <div class="route-section">
+          <div class="route-section-header">
+            <h3 class="route-section-title">常用地址</h3>
+            <button class="route-section-action" id="btnSetFav">设置</button>
+          </div>
+          <div class="route-fav-grid" id="routeFavGrid">
+            <div class="route-fav-cell" data-name="家">
+              <div class="route-fav-icon home">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3 L2 12 L5 12 L5 21 L10 21 L10 15 L14 15 L14 21 L19 21 L19 12 L22 12 Z" fill="currentColor"/></svg>
+              </div>
+              <div class="route-fav-name">家</div>
+            </div>
+            <div class="route-fav-cell" data-name="公司">
+              <div class="route-fav-icon office">
+                <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="7" width="18" height="14" rx="1" fill="currentColor"/><path d="M8 7 L8 4 L16 4 L16 7" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="11" width="2" height="2" fill="#fff"/><rect x="13" y="11" width="2" height="2" fill="#fff"/><rect x="9" y="15" width="2" height="2" fill="#fff"/><rect x="13" y="15" width="2" height="2" fill="#fff"/></svg>
+              </div>
+              <div class="route-fav-name">公司</div>
+            </div>
+          </div>
+        </div>
+        <div class="route-section">
+          <h3 class="route-section-title">历史记录</h3>
+          <div class="route-history-list" id="routeHistoryList">
+            <div class="route-history-empty">暂无历史记录</div>
+          </div>
+        </div>
+        <button class="route-plan-btn" id="btnPlanRoute">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 2 L7 10 L13 10 L13 22 L17 22 L17 14 L11 14 L11 6 L7 6 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+          <span>开始规划路线</span>
+        </button>
+      </div>
+      <!-- 结果页：仿图片2 UI（驾车/步行/骑行） -->
+      <div class="route-page-result hidden" id="routePageResult">
+        <!-- 模式切换 tabs -->
+        <div class="route-mode-tabs" id="routeModeTabs">
+          <button class="route-mode-tab active" data-mode="drive">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 15 L3 11 L5 7 L19 7 L21 11 L21 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="16" r="2" fill="currentColor"/><circle cx="17" cy="16" r="2" fill="currentColor"/></svg>
+            <span>驾车</span>
+          </button>
+          <button class="route-mode-tab" data-mode="bus">
+            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="15" cy="19" r="1.5" fill="currentColor"/><path d="M3 10 L21 10" stroke="currentColor" stroke-width="2"/></svg>
+            <span>公交</span>
+          </button>
+          <button class="route-mode-tab" data-mode="walk">
+            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8 L12 15 L9 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15 L15 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 11 L16 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>步行</span>
+          </button>
+          <button class="route-mode-tab" data-mode="bike">
+            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="6" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 17 L10 9 L16 9 L18 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>骑行</span>
+          </button>
+        </div>
+
+        <!-- 通用：3 方案横排（驾车/步行/骑行）-->
+        <div class="route-cards" id="routeCards"></div>
+
+        <!-- 底部按钮组 -->
+        <div class="route-result-footer" id="routeResultFooter">
+          <button class="route-result-nav" id="btnStartNav">开始导航</button>
+          <div class="route-result-extras">
+            <button class="route-extra-btn" aria-label="轨迹"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 12 L8 12 L10 7 L14 17 L16 12 L21 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="route-extra-btn" aria-label="收藏"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <button class="route-extra-btn" aria-label="设置"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 公交独立页面 -->
+    <div class="bus-route-page hidden" id="busRoutePage">
+      <!-- 顶部起终点卡片 -->
+      <div class="bus-route-header">
+        <div class="bus-route-endpoints">
+          <div class="bus-route-point">
+            <div class="bus-route-dot start"></div>
+            <div class="bus-route-text" id="busStartName">我的位置</div>
+          </div>
+          <div class="bus-route-point">
+            <div class="bus-route-dot end"></div>
+            <div class="bus-route-text" id="busEndName">终点</div>
+          </div>
+        </div>
+        <div class="bus-route-actions">
+          <button class="bus-route-swap" id="btnBusSwapRoute" aria-label="交换">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 3 L17 3 L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21 L7 21 L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="bus-route-close" id="btnBusCloseList" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 模式切换图标 -->
+      <div class="bus-mode-tabs" id="busModeTabs">
+        <button class="bus-mode-tab" data-mode="drive">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 15 L3 11 L5 7 L19 7 L21 11 L21 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="16" r="2" fill="currentColor"/><circle cx="17" cy="16" r="2" fill="currentColor"/></svg>
+          <span>驾车</span>
+        </button>
+        <button class="bus-mode-tab active" data-mode="bus">
+          <svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="15" cy="19" r="1.5" fill="currentColor"/><path d="M3 10 L21 10" stroke="currentColor" stroke-width="2"/></svg>
+          <span>公交</span>
+        </button>
+        <button class="bus-mode-tab" data-mode="walk">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8 L12 15 L9 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15 L15 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 11 L16 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>步行</span>
+        </button>
+        <button class="bus-mode-tab" data-mode="bike">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="6" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 17 L10 9 L16 9 L18 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>骑行</span>
+        </button>
+      </div>
+
+      <!-- 筛选栏 -->
+      <div class="bus-filter-bar">
+        <button class="bus-filter-btn">
+          <span>立即出发</span>
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9 L12 15 L18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="bus-filter-btn active">
+          <span>推荐路线</span>
+        </button>
+      </div>
+
+      <!-- 公交方案列表 -->
+      <div class="bus-plan-list" id="busListBody"></div>
+
+      <!-- 公交专用：方案详情 -->
+      <div class="route-bus-detail hidden" id="routeBusDetail">
+        <div class="route-bus-detail-head">
+          <button class="route-bus-back-btn" id="btnBusBack" aria-label="返回列表">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 6 L9 12 L15 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="route-bus-detail-head-left">
+            <div class="route-bus-detail-title" id="busDetailTitle">--</div>
+            <div class="route-bus-detail-sub" id="busDetailSub">--</div>
+          </div>
+          <div class="route-bus-detail-head-right">
+            <button class="route-bus-close-btn" id="btnBusClose" aria-label="关闭">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="route-bus-segments" id="busDetailSegments"></div>
+        <div class="route-bus-detail-footer">
+          <button class="bus-remind-btn" id="btnBusRemind">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 L16 6 L16 12 L20 16 L20 18 L4 18 L4 16 L8 12 L8 6 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20 L14 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>下车提醒</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 公交专用：详情收起后底部露出的"展开查看详情"按钮 -->
+      <button class="route-bus-expand-btn hidden" id="btnBusExpand">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 15 L12 9 L18 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>展开查看详情</span>
+      </button>
+
+      <!-- 公交导航页面（参考图片2） -->
+      <div class="bus-nav-page hidden" id="busNavPage">
+        <div class="bus-nav-header">
+          <button class="bus-nav-back" id="btnBusNavBack" aria-label="返回">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 6 L9 12 L15 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="bus-nav-endpoints">
+            <div class="bus-nav-point">
+              <div class="bus-nav-dot start"></div>
+              <div class="bus-nav-text" id="busNavStartName">我的位置</div>
+            </div>
+            <div class="bus-nav-point">
+              <div class="bus-nav-dot end"></div>
+              <div class="bus-nav-text" id="busNavEndName">终点</div>
+            </div>
+          </div>
+        </div>
+        <div class="bus-nav-body">
+          <div class="bus-nav-summary">
+            <div class="bus-nav-time" id="busNavTime">--</div>
+            <div class="bus-nav-sub" id="busNavSub">--</div>
+          </div>
+          <div class="bus-nav-timeline" id="busNavTimeline"></div>
+          <div class="bus-nav-segments" id="busNavSegments"></div>
+        </div>
+        <div class="bus-nav-footer">
+          <button class="bus-nav-remind-btn" id="btnBusNavRemind">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 L16 6 L16 12 L20 16 L20 18 L4 18 L4 16 L8 12 L8 6 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20 L14 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>下车提醒</span>
+          </button>
+          <button class="bus-nav-go-btn">开始导航</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-safe-bottom"></div>
+  </div>
+
+  <!-- 路线页选点搜索弹窗 -->
+  <div class="search-modal hidden" id="searchModal">
+    <div class="search-modal-top">
+      <div class="search-modal-input">
+        <svg viewBox="0 0 24 24" width="18" height="18" class="search-icon">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 20 l-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="搜索地点、地址或公交站" autofocus />
+        <button class="clear-btn hidden" id="btnClearSearch" aria-label="清除">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.3"/>
+            <path d="M9 9 L15 15 M15 9 L9 15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <button class="cancel-btn" id="btnCancelSearch">取消</button>
+    </div>
+    <div class="suggestions-list hidden" id="suggestionsList"></div>
+    <div class="search-modal-body" id="searchDefaultBody">
+      <div class="search-section">
+        <div class="section-title">历史搜索</div>
+        <div class="history-tags" id="historyTags">
+          <span class="tag">泉城广场</span>
+          <span class="tag">趵突泉</span>
+          <span class="tag">大明湖</span>
+          <span class="tag">千佛山</span>
+          <span class="tag">济南西站</span>
+        </div>
+      </div>
+      <div class="search-section">
+        <div class="section-title">热门地点</div>
+        <div class="hot-list" id="hotList">
+          <div class="hot-item" data-name="趵突泉景区">
+            <span class="hot-rank hot-1">1</span>
+            <span class="hot-name">趵突泉景区</span>
+            <span class="hot-hot">热门</span>
+          </div>
+          <div class="hot-item" data-name="大明湖公园">
+            <span class="hot-rank hot-2">2</span>
+            <span class="hot-name">大明湖公园</span>
+          </div>
+          <div class="hot-item" data-name="千佛山风景区">
+            <span class="hot-rank hot-3">3</span>
+            <span class="hot-name">千佛山风景区</span>
+          </div>
+          <div class="hot-item" data-name="泉城广场">
+            <span class="hot-rank">4</span>
+            <span class="hot-name">泉城广场</span>
+          </div>
+          <div class="hot-item" data-name="济南动物园">
+            <span class="hot-rank">5</span>
+            <span class="hot-name">济南动物园</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导航面板（开始导航后弹出，覆盖地图） -->
+  <div class="nav-panel hidden" id="navPanel">
+    <!-- 起终点概览 -->
+    <div class="nav-summary">
+      <div class="nav-summary-info">
+        <div class="nav-summary-row">
+          <div class="nav-summary-dot start"></div>
+          <div class="nav-summary-text" id="navSumStart">我的位置</div>
+        </div>
+        <div class="nav-summary-line"></div>
+        <div class="nav-summary-row">
+          <div class="nav-summary-dot end"></div>
+          <div class="nav-summary-text" id="navSumEnd">终点</div>
+        </div>
+      </div>
+      <button class="nav-close-btn" id="btnNavClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- 模式切换 -->
+    <div class="nav-modes" id="navModes">
+      <button class="nav-mode active" data-mode="drive">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 15 L3 11 L5 7 L19 7 L21 11 L21 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="16" r="2" fill="currentColor"/><circle cx="17" cy="16" r="2" fill="currentColor"/></svg>
+        <span>驾车</span>
+      </button>
+      <button class="nav-mode" data-mode="bus">
+        <svg viewBox="0 0 24 24" width="22" height="22"><rect x="5" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="15" cy="19" r="1.5" fill="currentColor"/><path d="M3 10 L21 10" stroke="currentColor" stroke-width="2"/></svg>
+        <span>公交</span>
+      </button>
+      <button class="nav-mode" data-mode="walk">
+        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8 L12 15 L9 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15 L15 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 11 L16 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>步行</span>
+      </button>
+      <button class="nav-mode" data-mode="bike">
+        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="6" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 17 L10 9 L16 9 L18 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>骑行</span>
+      </button>
+    </div>
+
+    <!-- 多方案 -->
+    <div class="nav-cards" id="navCards"></div>
+
+    <!-- 底部按钮组 -->
+    <div class="nav-footer">
+      <button class="nav-go-btn" id="btnNavGo">开始导航</button>
+      <button class="nav-fab" aria-label="轨迹"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 12 L8 12 L10 7 L14 17 L16 12 L21 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="nav-fab" aria-label="收藏"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button class="nav-fab" aria-label="设置"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="nav-safe-bottom"></div>
+  </div>
+
+  <!-- POI 地点详情卡片 -->
+  <div class="poi-card hidden" id="poiCard">
+    <div class="poi-card-handle"></div>
+    <div class="poi-card-header">
+      <h2 class="poi-name" id="poiName">--</h2>
+      <div class="poi-actions">
+        <button class="poi-action-btn" id="btnPoiCollect" aria-label="收藏">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="poi-action-btn" id="btnPoiShare" aria-label="分享">
+          <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="18" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.8 10.5 L15.2 6.5" stroke="currentColor" stroke-width="2"/><path d="M8.8 13.5 L15.2 17.5" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="poi-close-btn" id="btnPoiClose" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="poi-info-row">
+      <div class="poi-score">
+        <span class="poi-star">★</span>
+        <span id="poiRating">4.5</span>
+      </div>
+      <span class="poi-divider">|</span>
+      <span class="poi-addr" id="poiAddr">--</span>
+    </div>
+    <div class="poi-dist-row">
+      <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#1976d2"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>
+      <span id="poiDistance">距你 --</span>
+    </div>
+    <button class="poi-go-btn" id="btnPoiGo">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 2 L7 10 L13 10 L13 22 L17 22 L17 14 L11 14 L11 6 L7 6 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+      <span>去这里</span>
+    </button>
+    <div class="route-safe-bottom"></div>
+  </div>
+
+  <!-- 设置页面 -->
+  <div class="mine-page hidden" id="minePage">
+    <button class="mine-back-btn" id="btnMineBack" aria-label="返回">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 6 L9 12 L15 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="mine-header settings-header">
+      <div class="mine-header-icon">
+        <svg viewBox="0 0 24 24" width="32" height="32"><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="mine-name">设置</div>
+        <div class="mine-sub">清水地图 · 偏好与缓存</div>
+      </div>
+    </div>
+
+    <!-- 常用地址设置 -->
+    <div class="settings-section">
+      <div class="settings-section-title">常用地址</div>
+      <div class="settings-card">
+        <div class="settings-item" data-action="set-fav" data-name="家">
+          <div class="settings-item-icon home">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3 L2 12 L5 12 L5 21 L10 21 L10 15 L14 15 L14 21 L19 21 L19 12 L22 12 Z" fill="currentColor"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">家</div>
+            <div class="settings-item-desc" id="setFavHome">未设置</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="16" height="16" class="menu-arrow"><path d="M9 6 L15 12 L9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-item" data-action="set-fav" data-name="公司">
+          <div class="settings-item-icon office">
+            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="7" width="18" height="14" rx="1" fill="currentColor"/><path d="M8 7 L8 4 L16 4 L16 7" fill="none" stroke="#fff" stroke-width="2"/><rect x="9" y="11" width="2" height="2" fill="#fff"/><rect x="13" y="11" width="2" height="2" fill="#fff"/><rect x="9" y="15" width="2" height="2" fill="#fff"/><rect x="13" y="15" width="2" height="2" fill="#fff"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">公司</div>
+            <div class="settings-item-desc" id="setFavCompany">未设置</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="16" height="16" class="menu-arrow"><path d="M9 6 L15 12 L9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 外观 -->
+    <div class="settings-section">
+      <div class="settings-section-title">外观</div>
+      <div class="settings-card">
+        <div class="settings-item" data-action="toggle-dark">
+          <div class="settings-item-icon purple">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">深色模式</div>
+            <div class="settings-item-desc" id="setDarkMode">关闭</div>
+          </div>
+          <div class="settings-toggle" id="darkModeToggle"><div class="settings-toggle-knob"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 出行偏好 -->
+    <div class="settings-section">
+      <div class="settings-section-title">出行偏好</div>
+      <div class="settings-card">
+        <div class="settings-item" data-action="set-mode">
+          <div class="settings-item-icon blue">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 15 L3 11 L5 7 L19 7 L21 11 L21 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="16" r="2" fill="currentColor"/><circle cx="17" cy="16" r="2" fill="currentColor"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">默认出行方式</div>
+            <div class="settings-item-desc" id="setDefaultMode">驾车</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="16" height="16" class="menu-arrow"><path d="M9 6 L15 12 L9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="settings-item" data-action="set-theme">
+          <div class="settings-item-icon orange">
+            <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3 A9 9 0 0 1 12 21 Z" fill="currentColor"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">地图主题</div>
+            <div class="settings-item-desc" id="setMapTheme">标准</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="16" height="16" class="menu-arrow"><path d="M9 6 L15 12 L9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据管理 -->
+    <div class="settings-section">
+      <div class="settings-section-title">数据管理</div>
+      <div class="settings-card">
+        <div class="settings-item" data-action="clear-search">
+          <div class="settings-item-icon grey">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7 L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7 L9 4 L15 4 L15 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7 L6 20 L18 20 L18 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">清除搜索历史</div>
+            <div class="settings-item-desc" id="setSearchCount">共 0 条</div>
+          </div>
+        </div>
+        <div class="settings-item" data-action="clear-route">
+          <div class="settings-item-icon grey">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7 L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7 L9 4 L15 4 L15 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7 L6 20 L18 20 L18 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">清除路线历史</div>
+            <div class="settings-item-desc" id="setRouteCount">共 0 条</div>
+          </div>
+        </div>
+        <div class="settings-item" data-action="clear-cache">
+          <div class="settings-item-icon grey">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M21 12 a9 9 0 1 1-3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 4 L21 9 L16 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">清除地图缓存</div>
+            <div class="settings-item-desc" id="setCacheSize">0 KB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于 -->
+    <div class="settings-section">
+      <div class="settings-section-title">关于</div>
+      <div class="settings-card">
+        <div class="settings-item" data-action="about">
+          <div class="settings-item-icon blue">
+            <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16 L12 12 M12 8 L12.01 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="settings-item-content">
+            <div class="settings-item-label">关于清水地图</div>
+            <div class="settings-item-desc">v1.0.0 · 基于高德 JSAPI 2.0</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="16" height="16" class="menu-arrow"><path d="M9 6 L15 12 L9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-footer">清水地图 © 2026</div>
+    <div class="nav-safe-bottom"></div>
+  </div>
+
+  <!-- 选点弹窗（用于起点 / 家 / 公司设置） -->
+  <div class="search-modal hidden" id="pickModal">
+    <div class="search-modal-top">
+      <button class="back-btn" id="btnPickBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 6 L9 12 L15 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="search-modal-input">
+        <svg viewBox="0 0 24 24" width="18" height="18" class="search-icon">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 20 l-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="pickInput" placeholder="搜索地点、地址或公交站" autofocus />
+        <button class="clear-btn hidden" id="btnClearPick" aria-label="清除">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.3"/>
+            <path d="M9 9 L15 15 M15 9 L9 15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="suggestions-list hidden" id="pickSuggestions"></div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- 加载中 -->
+  <div class="loading hidden" id="loading">
+    <div class="loading-spinner"></div>
+    <span>路线规划中...</span>
+  </div>
+
+  <script>
+    window._AMapSecurityConfig = { securityJsCode: '86e97eea316a374c016638c9f685a396' };
+  </script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=a64f74c72aa1ce7484e0aff80ea7ece7&plugin=AMap.Geolocation,AMap.AutoComplete,AMap.PlaceSearch,AMap.Driving,AMap.Walking,AMap.Transfer,AMap.Geocoder"></script>
+  <script src="./js/app.js?v=31"></script>
+  <script src="./js/bus-route.js?v=13"></script>
+</body>
+</html>

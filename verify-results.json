@@ -1,0 +1,66 @@
+{
+  "pageLoadStatus": "success",
+  "consoleErrors": [
+    "TypeError: Cannot read properties of undefined (reading 'Map')\n    at initMap (http://localhost:8080/js/app.js?v=3:167:26)\n    at HTMLDocument.boot (http://localhost:8080/js/app.js?v=3:409:7)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "amapLoaded": false,
+  "amapRequests": [
+    {
+      "url": "https://webapi.amap.com/loader.js",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webapi.amap.com/maps?callback=___onAPILoaded&v=2.0&key=a64f74c72aa1ce7484e0aff80ea7ece7&plugin=AMap.Geolocation",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://restapi.amap.com/v3/log/init?jscode=86e97eea316a374c016638c9f685a396&eventId=resource.load&s=rsv3&product=JsInit&platform=JS&logversion=2.0&t=1784223806597&csid=ACD6213D-AB7C-41CD-A74B-6BBA6C53BB2F&appname=http%25253A%25252F%25252Flocalhost%25253A8080%25252F&resolution=390*844&mob=0&vt=0&dpr=2&sdkversion=2.3.5.6&key=a64f74c72aa1ce7484e0aff80ea7ece7&scale=2&callback=jsonp_490628_1784223806597_",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "uiVisibility": {
+    "右上角图层按钮": true,
+    "右侧橙色反馈按钮": true,
+    "右侧白色定位按钮": true,
+    "左下角天气卡片": true,
+    "天气温度27度": true,
+    "底部搜索栏": true,
+    "搜索栏搜索图标": true,
+    "搜索栏占位文字": true,
+    "搜索栏麦克风图标": true,
+    "搜索栏底部小横条": true,
+    "底部导航栏": true,
+    "导航探索": true,
+    "导航路线": true,
+    "导航我的": true,
+    "我的小红点": true,
+    "探索高亮状态": true
+  },
+  "searchModalWorks": true,
+  "tabSwitchWorks": true,
+  "tabSwitchDetails": {
+    "route": {
+      "activeChanged": true,
+      "toastShown": true,
+      "toastText": "切换到路线"
+    },
+    "mine": {
+      "activeChanged": true,
+      "toastShown": true,
+      "toastText": "切换到我的"
+    }
+  },
+  "screenshotPath": "/workspace/homepage-screenshot.png",
+  "searchModalDetails": {
+    "modalVisible": true,
+    "topSearchBox": true,
+    "cancelBtn": true,
+    "historySection": true,
+    "hotList": true
+  },
+  "searchModalCancelWorks": true
+}

@@ -1,0 +1,526 @@
+{
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "mapLoaded": true,
+  "mapTileRequests": [
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26832&y=13549&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26832&y=13550&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26833&y=13549&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26837&y=13521&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26832&y=13552&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26837&y=13522&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26837&y=13520&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26837&y=13523&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26836&y=13523&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26836&y=13522&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26836&y=13520&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://vdata.amap.com/mapclick?platform=JS&s=rsv3&logversion=2.0&key=a64f74c72aa1ce7484e0aff80ea7ece7&sdkversion=2.3.5.6&appname=http%253A%252F%252Flocalhost%253A8080%252F&csid=CD961D07-03AF-48CF-9A43-65CF68DD274B&jscode=86e97eea316a374c016638c9f685a396&tiles=26736,14225;26736,14226;26736,14227;26736,14228;26737,14225;26737,14226;26737,14227;26737,14228;26738,14225;26738,14226;26738,14227;26738,14228&level=15&cbk=jsonp_178613_1784223935634_",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26841&y=13493&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26841&y=13492&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26841&y=13491&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26843&y=13464&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26843&y=13463&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26948&y=12670&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26967&y=12508&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26967&y=12511&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26967&y=12510&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26968&y=12511&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26972&y=12477&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26971&y=12478&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26968&y=12508&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26972&y=12478&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26967&y=12509&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26972&y=12476&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26971&y=12477&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26971&y=12475&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26980&y=12415&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26978&y=12414&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12414&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26980&y=12416&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12417&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26978&y=12417&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26978&y=12416&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26980&y=12417&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26978&y=12415&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26980&y=12414&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12415&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12416&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://vdata.amap.com/mapclick?platform=JS&s=rsv3&logversion=2.0&key=a64f74c72aa1ce7484e0aff80ea7ece7&sdkversion=2.3.5.6&appname=http%253A%252F%252Flocalhost%253A8080%252F&csid=E66BF509-B6A8-4F8F-83E5-0EBC98602427&jscode=86e97eea316a374c016638c9f685a396&tiles=26978,12414;26978,12415;26978,12416;26978,12417;26979,12414;26979,12415;26979,12416;26979,12417;26980,12414;26980,12415;26980,12416;26980,12417&level=15&cbk=jsonp_60177_1784223936772_",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://vdata.amap.com/mapclick?platform=JS&s=rsv3&logversion=2.0&key=a64f74c72aa1ce7484e0aff80ea7ece7&sdkversion=2.3.5.6&appname=http%253A%252F%252Flocalhost%253A8080%252F&csid=73621817-34C5-43A6-9C27-9CA030AF0639&jscode=86e97eea316a374c016638c9f685a396&tiles=26736,14225;26736,14226;26736,14227;26736,14228;26737,14225;26737,14226;26737,14227;26737,14228;26738,14225;26738,14226;26738,14227;26738,14228&level=15&cbk=jsonp_218625_1784223945575_",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26737&y=14227&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26738&y=14227&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26737&y=14228&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26736&y=14227&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26737&y=14226&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26738&y=14225&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26738&y=14226&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26736&y=14225&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26736&y=14228&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26736&y=14226&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26738&y=14228&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26737&y=14225&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26832&y=13552&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26836&y=13522&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26836&y=13520&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26841&y=13493&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26841&y=13492&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26844&y=13463&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26845&y=13463&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26935&y=12764&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26936&y=12765&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26936&y=12767&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26943&y=12702&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26943&y=12701&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26944&y=12703&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26944&y=12704&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26943&y=12703&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26943&y=12704&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26944&y=12702&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26944&y=12701&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26955&y=12607&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26955&y=12608&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26956&y=12608&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26964&y=12542&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26963&y=12544&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26964&y=12541&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26964&y=12540&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26976&y=12445&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26976&y=12446&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26975&y=12444&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26975&y=12443&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26975&y=12446&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26975&y=12445&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26976&y=12444&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26976&y=12443&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26980&y=12416&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12415&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12416&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12417&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26978&y=12417&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26978&y=12416&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd03.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26980&y=12417&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26980&y=12415&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26979&y=12414&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd02.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26978&y=12414&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26978&y=12415&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://webrd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=26980&y=12414&z=15",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://vdata.amap.com/mapclick?platform=JS&s=rsv3&logversion=2.0&key=a64f74c72aa1ce7484e0aff80ea7ece7&sdkversion=2.3.5.6&appname=http%253A%252F%252Flocalhost%253A8080%252F&csid=205AF603-408E-4240-9FDF-B5E9F654E57D&jscode=86e97eea316a374c016638c9f685a396&tiles=26978,12414;26978,12415;26978,12416;26978,12417;26979,12414;26979,12415;26979,12416;26979,12417;26980,12414;26980,12415;26980,12416;26980,12417&level=15&cbk=jsonp_529985_1784223946886_",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "locationMarkerVisible": true,
+  "screenshotPath": "/workspace/full-page-screenshot.png",
+  "markerCount": 1,
+  "mapCanvasInfo": {
+    "found": true,
+    "canvasCount": 0,
+    "canvasDetails": []
+  }
+}
