@@ -696,7 +696,6 @@
   // 驾车：3 条方案同时显示。选中=蓝色粗线，未选中=灰白细线
   function renderDrivingRoutes() {
     if (!state.map) return;
-    // 先清旧
     if (state.grayLines && state.grayLines.length) {
       state.grayLines.forEach(function (l) { try { l.setMap(null); } catch (_) {} });
     }
@@ -705,6 +704,9 @@
       state.allRouteLines.forEach(function (l) { try { l.setMap(null); } catch (_) {} });
     }
     state.allRouteLines = [];
+    if (state.drivingRoutes && state.drivingRoutes.length) {
+      state.drivingRoutes.forEach(function (r) { try { if (r.setMap) r.setMap(null); } catch (_) {} });
+    }
     state.drivingRoutes = [];
 
     var routes = state.allRoutes;
@@ -714,11 +716,8 @@
     routes.forEach(function (r, i) {
       state.drivingRoutes[i] = r;
       if (i === activeIdx) {
-        // 选中：始终用 Polyline 手动绘制，确保路线可见
-        var line = drawDrivingPolyline(r, '#1976d2', 7, 0.9, 20);
-        if (line) state.allRouteLines.push(line);
+        r.setMap(state.map);
       } else {
-        // 未选中：灰白细线
         var line = drawDrivingPolyline(r, '#bdbdbd', 5, 0.7, 10);
         if (line) state.grayLines.push(line);
       }
